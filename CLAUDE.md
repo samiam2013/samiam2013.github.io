@@ -23,7 +23,7 @@ Personal portfolio site for Sam Myres, served at https://myres.dev.
 
 **Add a portfolio project.** Do both of these:
 1. Add a card in `#portfolio .row`: copy an existing `col-md-6 col-lg-4` block and point its `href` at a new `#portfolio-modal-N`.
-2. Add the matching modal: copy a `<div class="modal ..." id="portfolio-modal-N">` block and update the title, image and description.
+2. Add the matching modal: copy a `<div class="modal ..." id="portfolio-modal-N">` block and update the title, image and description. Wrap the modal screenshot in a link to the live project (`target="_blank" rel="noopener"`); if the project is no longer hosted, leave the image unlinked. Give every image `alt` text.
 
 Put the screenshot in `assets/img/portfolio/<domain>.png`. Cards are in a 3-column grid on large screens, so keep the count a multiple of 3 where possible.
 
