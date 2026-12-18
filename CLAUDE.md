@@ -1,0 +1,47 @@
+# myres.dev
+
+Personal portfolio site for Sam Myres, served at https://myres.dev.
+
+## How it's built and deployed
+
+- Plain static HTML/CSS/JS. **No build step, no generator.** What's in the repo is exactly what's served.
+- GitHub Pages deploys the root of `main` automatically on push. `CNAME` sets the custom domain; don't remove it.
+- It was originally exported from Bootstrap Studio. **Bootstrap Studio is no longer the source of truth**: edit the files here directly. Don't re-export from Bootstrap Studio over these files; that would overwrite hand edits. (`*.bsdesign` is git-ignored.)
+
+## Layout
+
+- `index.html`: the whole site (one page). Sections in order: navbar, masthead header, `#portfolio`, `#about`, contact (`#portfolio-1`), footer, then the portfolio modals (`#portfolio-modal-N`) near the bottom.
+- `assets/bootstrap/css/bootstrap.min.css`: Bootstrap 5 **with the "Freelancer" theme compiled in** (masthead, portfolio captions, navbar shrink and so on). Treat it as vendor: don't hand-edit it. Put overrides in a new `assets/css/styles.css` linked after it.
+- `assets/css/Lato.css`, `assets/css/Montserrat.css`: self-hosted font-face rules pointing at `assets/fonts/`.
+- `assets/fonts/font-awesome.min.css` and `fontawesome-webfont.*`: Font Awesome 4 icons (`fa fa-*` classes).
+- `assets/js/freelancer.js`: scroll-to-top button and navbar shrink/collapse behavior.
+- `assets/img/portfolio/<domain>.png`: one screenshot per portfolio project, named after the project's domain.
+- `assets/documents/Resume.pdf`: resume. To update it, replace the file and keep the same name.
+- `robots.txt`, `sitemap.xml`: SEO.
+
+## Common tasks
+
+**Add a portfolio project.** Do both of these:
+1. Add a card in `#portfolio .row`: copy an existing `col-md-6 col-lg-4` block and point its `href` at a new `#portfolio-modal-N`.
+2. Add the matching modal: copy a `<div class="modal ..." id="portfolio-modal-N">` block and update the title, image and description.
+
+Put the screenshot in `assets/img/portfolio/<domain>.png`. Cards are in a 3-column grid on large screens, so keep the count a multiple of 3 where possible.
+
+**Change the theme color.** It's set inline on `<body>`: `--bs-primary` / `--bs-primary-rgb`.
+
+## Previewing and verifying
+
+- Local preview. Paths are root-relative (`/assets/...`), so serve from the repo root; don't open the file directly:
+  `python3 -m http.server 8000`, then open http://localhost:8000
+- Visual check with headless Chrome:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1280,2600 --screenshot=/tmp/page.png http://localhost:8000/`
+  Also check a narrow width (e.g. `400,4200`) for the mobile layout.
+- After a merge, confirm the deploy by comparing live files with the repo, e.g. `curl -s https://myres.dev/index.html | cmp - index.html`. Pages caches for about 10 minutes.
+
+## Conventions
+
+- Work on a branch and open a PR against `main`; don't push to `main` directly unless asked. Merging deploys to production.
+- Keep HTML readable and indented; don't minify.
+- No cache-busting query strings (`?h=...`) on asset URLs.
+- Don't add trackers or analytics, or anything that needs a build step, without asking.
+- Don't commit `.DS_Store` or `*.bsdesign`.
