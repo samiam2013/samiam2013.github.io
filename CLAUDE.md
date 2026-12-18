@@ -32,7 +32,8 @@ Put the screenshot in `assets/img/portfolio/<domain>.png`. Cards are in a 3-colu
 ## Previewing and verifying
 
 - Local preview. Paths are root-relative (`/assets/...`), so serve from the repo root; don't open the file directly:
-  `python3 -m http.server 8000`, then open http://localhost:8000
+  `./open.sh [port]` (macOS: starts the server and opens the browser; Ctrl-C stops it), or
+  `python3 -m http.server 8000` and open http://localhost:8000. As an agent, prefer the plain server command plus a headless screenshot, so you don't open the user's browser.
 - Visual check with headless Chrome:
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1280,2600 --screenshot=/tmp/page.png http://localhost:8000/`
   Also check a narrow width (e.g. `400,4200`) for the mobile layout.
