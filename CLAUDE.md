@@ -4,8 +4,9 @@ Personal portfolio site for Sam Myres, served at https://myres.dev.
 
 ## How it's built and deployed
 
-- Plain static HTML/CSS/JS. **No build step, no generator.** What's in the repo is exactly what's served.
-- GitHub Pages deploys the root of `main` automatically on push. `CNAME` sets the custom domain; don't remove it.
+- Plain static HTML/CSS/JS. **No build step, no generator.** Site files are served exactly as they are in the repo.
+- Each push to `main` deploys through `.github/workflows/pages.yml` (Pages source: "GitHub Actions"; no Jekyll). The workflow copies only an explicit list of site files into the artifact: `index.html`, `assets/`, `CNAME`, `favicon.ico`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`. **If you add a new top-level file or folder that should be served, add it to the `cp` line in the workflow**, or it won't be deployed. Repo-only files (README, LICENSE, CLAUDE.md, open.sh) are deliberately left out.
+- `CNAME` records the custom domain; don't remove it.
 - It was originally exported from Bootstrap Studio. **Bootstrap Studio is no longer the source of truth**: edit the files here directly. Don't re-export from Bootstrap Studio over these files; that would overwrite hand edits. (`*.bsdesign` is git-ignored.)
 
 ## Layout
