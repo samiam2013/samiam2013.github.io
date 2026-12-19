@@ -18,7 +18,6 @@ Personal portfolio site for Sam Myres, served at https://myres.dev.
 - `assets/fonts/font-awesome.min.css` and `fontawesome-webfont.*`: Font Awesome 4 icons (`fa fa-*` classes).
 - `assets/js/freelancer.js`: scroll-to-top button and navbar shrink/collapse behavior.
 - `assets/img/portfolio/<domain>.png`: one screenshot per portfolio project, named after the project's domain.
-- `assets/documents/Resume.pdf`: resume. To update it, replace the file and keep the same name.
 - `robots.txt`, `sitemap.xml`: SEO.
 
 ## Common tasks
