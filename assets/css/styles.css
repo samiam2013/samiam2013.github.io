@@ -1,0 +1,456 @@
+/*
+ * Site theme, layered on top of stock Bootstrap (assets/bootstrap/css/bootstrap.min.css).
+ *
+ * This is the "Freelancer" theme that used to be compiled into bootstrap.min.css.
+ * Part 1 restores the Sass color variables the theme had changed
+ * ($primary, $secondary, $gray-600), but only where stock Bootstrap would
+ * otherwise show its default blue/gray on this page.
+ * Part 2 is the theme's own rules, moved here unchanged.
+ */
+
+/* ---------- Part 1: theme colors over Bootstrap's defaults ---------- */
+
+:root,
+[data-bs-theme=light] {
+    --bs-gray: #868e96;
+    --bs-gray-600: #868e96;
+    --bs-primary: #18bc9c;
+    --bs-secondary: #2c3e50;
+    --bs-primary-rgb: 24, 188, 156;
+    --bs-secondary-rgb: 44, 62, 80;
+    --bs-primary-text-emphasis: #0a4b3e;
+    --bs-secondary-text-emphasis: #121920;
+    --bs-primary-bg-subtle: #d1f2eb;
+    --bs-secondary-bg-subtle: #d5d8dc;
+    --bs-primary-border-subtle: #a3e4d7;
+    --bs-secondary-border-subtle: #abb2b9;
+    --bs-link-color: #18bc9c;
+    --bs-link-color-rgb: 24, 188, 156;
+    --bs-link-hover-color: #13967d;
+    --bs-link-hover-color-rgb: 19, 150, 125;
+    --bs-focus-ring-color: rgba(24, 188, 156, .25);
+}
+
+.btn-primary {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #18bc9c;
+    --bs-btn-border-color: #18bc9c;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #3bc6ab;
+    --bs-btn-hover-border-color: #2fc3a6;
+    --bs-btn-focus-shadow-rgb: 20, 160, 133;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #46c9b0;
+    --bs-btn-active-border-color: #2fc3a6;
+    --bs-btn-disabled-color: #000;
+    --bs-btn-disabled-bg: #18bc9c;
+    --bs-btn-disabled-border-color: #18bc9c;
+}
+
+.btn-close {
+    --bs-btn-close-focus-shadow: 0 0 0 .25rem rgba(24, 188, 156, .25);
+}
+
+.nav-link:focus-visible {
+    box-shadow: 0 0 0 .25rem rgba(24, 188, 156, .25);
+}
+
+/* ---------- Part 2: Freelancer theme rules ---------- */
+
+body {
+    font-family: "Lato";
+}
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+    font-weight: 700;
+    font-family: "Montserrat";
+}
+
+hr {
+    overflow: visible;
+}
+
+hr.star-light,
+hr.star-dark {
+    max-width: 15rem;
+    padding: 0;
+    text-align: center;
+    border: none;
+    border-top: solid .25rem;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+hr.star-light:after,
+hr.star-dark:after {
+    position: relative;
+    top: -0.8em;
+    display: inline-block;
+    padding: 0 .25em;
+    content: "\f005"; /* Font Awesome star */
+    font-family: FontAwesome;
+    font-size: 2em;
+}
+
+hr.star-light {
+    border-color: #fff;
+}
+
+hr.star-light:after {
+    color: #fff;
+    background-color: #18bc9c;
+}
+
+hr.star-dark {
+    border-color: #2c3e50;
+}
+
+hr.star-dark:after {
+    color: #2c3e50;
+    background-color: #fff;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+section h2,
+section .h2 {
+    font-size: 2.25rem;
+    line-height: 2rem;
+}
+
+@media (min-width: 992px) {
+    section h2,
+    section .h2 {
+        font-size: 3rem;
+        line-height: 2.5rem;
+    }
+}
+
+.btn-xl {
+    padding: 1rem 1.75rem;
+    font-size: 1.25rem;
+}
+
+.btn-social {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.25rem;
+    line-height: 2rem;
+}
+
+.scroll-to-top {
+    z-index: 1042;
+    right: 1rem;
+    bottom: 1rem;
+    display: none;
+}
+
+.scroll-to-top a {
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: rgba(33, 37, 41, .5);
+    line-height: 3.1rem;
+}
+
+#mainNav {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-weight: 700;
+    font-family: "Montserrat";
+}
+
+#mainNav .navbar-brand {
+    color: #fff;
+}
+
+#mainNav .navbar-nav {
+    margin-top: 1rem;
+    letter-spacing: .0625rem;
+}
+
+#mainNav .navbar-nav li.nav-item a.nav-link {
+    color: #fff;
+}
+
+#mainNav .navbar-nav li.nav-item a.nav-link:hover {
+    color: #18bc9c;
+}
+
+#mainNav .navbar-nav li.nav-item a.nav-link:active,
+#mainNav .navbar-nav li.nav-item a.nav-link:focus {
+    color: #fff;
+}
+
+#mainNav .navbar-nav li.nav-item a.nav-link.active {
+    color: #18bc9c;
+}
+
+#mainNav .navbar-toggler {
+    font-size: 80%;
+    padding: .8rem;
+}
+
+@media (min-width: 992px) {
+    #mainNav {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+        transition: padding-top .3s, padding-bottom .3s;
+    }
+
+    #mainNav .navbar-brand {
+        font-size: 2em;
+        transition: font-size .3s;
+    }
+
+    #mainNav .navbar-nav {
+        margin-top: 0;
+    }
+
+    #mainNav .navbar-nav > li.nav-item > a.nav-link.active {
+        color: #fff;
+        background: #18bc9c;
+    }
+
+    #mainNav .navbar-nav > li.nav-item > a.nav-link.active:active,
+    #mainNav .navbar-nav > li.nav-item > a.nav-link.active:focus,
+    #mainNav .navbar-nav > li.nav-item > a.nav-link.active:hover {
+        color: #fff;
+        background: #18bc9c;
+    }
+
+    #mainNav.navbar-shrink {
+        padding-top: .5rem;
+        padding-bottom: .5rem;
+    }
+
+    #mainNav.navbar-shrink .navbar-brand {
+        font-size: 1.5em;
+    }
+}
+
+header.masthead {
+    padding-top: calc(6rem + 72px);
+    padding-bottom: 6rem;
+}
+
+header.masthead h1,
+header.masthead .h1 {
+    font-size: 3rem;
+    line-height: 3rem;
+}
+
+header.masthead h2,
+header.masthead .h2 {
+    font-size: 1.3rem;
+    font-family: "Lato";
+}
+
+@media (min-width: 992px) {
+    header.masthead {
+        padding-top: calc(6rem + 106px);
+        padding-bottom: 6rem;
+    }
+
+    header.masthead h1,
+    header.masthead .h1 {
+        font-size: 4.75em;
+        line-height: 4rem;
+    }
+
+    header.masthead h2,
+    header.masthead .h2 {
+        font-size: 1.75em;
+    }
+}
+
+.portfolio .portfolio-item {
+    position: relative;
+    display: block;
+    max-width: 25rem;
+    margin-bottom: 15px;
+}
+
+.portfolio .portfolio-item .portfolio-item-caption {
+    transition: all ease .5s;
+    opacity: 0;
+    background-color: rgba(24, 188, 156, .9);
+}
+
+.portfolio .portfolio-item .portfolio-item-caption:hover {
+    opacity: 1;
+}
+
+.portfolio .portfolio-item .portfolio-item-caption .portfolio-item-caption-content {
+    font-size: 1.5rem;
+}
+
+@media (min-width: 576px) {
+    .portfolio .portfolio-item {
+        margin-bottom: 30px;
+    }
+}
+
+.portfolio-modal .portfolio-modal-dialog {
+    padding: 3rem 1rem;
+    min-height: calc(100vh - 2rem);
+    margin: 1rem calc(1rem - 8px);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 3rem 1rem rgba(0, 0, 0, .5);
+}
+
+.portfolio-modal .portfolio-modal-dialog .close-button {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+}
+
+.portfolio-modal .portfolio-modal-dialog .close-button i {
+    line-height: 38px;
+}
+
+.portfolio-modal .portfolio-modal-dialog h2,
+.portfolio-modal .portfolio-modal-dialog .h2 {
+    font-size: 2rem;
+}
+
+@media (min-width: 768px) {
+    .portfolio-modal .portfolio-modal-dialog {
+        min-height: 100vh;
+        padding: 5rem;
+        margin: 3rem calc(3rem - 8px);
+    }
+
+    .portfolio-modal .portfolio-modal-dialog h2,
+    .portfolio-modal .portfolio-modal-dialog .h2 {
+        font-size: 3rem;
+    }
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+.modal-footer {
+    border-top: none;
+}
+
+.mfp-content .modal {
+    display: block;
+}
+
+.form-floating {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.form-floating input,
+.form-floating textarea {
+    font-size: 1.5em;
+    border: none;
+}
+
+.form-floating input:focus,
+.form-floating textarea:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.form-floating label {
+    color: #868e96;
+    font-size: 1.5em;
+}
+
+.form-floating .help-block {
+    margin: 15px 0;
+}
+
+.form-floating > .form-control:not(:-moz-placeholder) ~ label {
+    color: #18bc9c;
+    font-size: 1em;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+    color: #18bc9c;
+    font-size: 1em;
+}
+
+.form-text {
+    font-size: 16px;
+}
+
+.footer {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    background-color: #2c3e50;
+    color: #fff;
+}
+
+.copyright {
+    background-color: #283848;
+}
+
+a {
+    color: #18bc9c;
+}
+
+a:focus,
+a:hover,
+a:active {
+    color: #16a98c;
+}
+
+.btn {
+    color: #fff;
+    border-width: 2px;
+}
+
+.bg-primary {
+    background-color: #18bc9c !important;
+}
+
+.bg-secondary {
+    background-color: #2c3e50 !important;
+}
+
+.text-primary {
+    color: #18bc9c !important;
+}
+
+.text-secondary {
+    color: #2c3e50 !important;
+}
+
+.btn-primary {
+    background-color: #18bc9c;
+    border-color: #18bc9c;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #16a98c;
+    border-color: #16a98c;
+}
+
+.btn-secondary {
+    background-color: #2c3e50;
+    border-color: #2c3e50;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active {
+    background-color: #283848;
+    border-color: #283848;
+}
+
+hr {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-style: solid;
+    opacity: 1;
+}
