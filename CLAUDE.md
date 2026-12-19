@@ -12,7 +12,8 @@ Personal portfolio site for Sam Myres, served at https://myres.dev.
 ## Layout
 
 - `index.html`: the whole site (one page). Sections in order: navbar, masthead header, `#portfolio`, `#about`, contact (`#portfolio-1`), footer, then the portfolio modals (`#portfolio-modal-N`) near the bottom.
-- `assets/bootstrap/css/bootstrap.min.css`: Bootstrap 5 **with the "Freelancer" theme compiled in** (masthead, portfolio captions, navbar shrink and so on). Treat it as vendor: don't hand-edit it. Put overrides in a new `assets/css/styles.css` linked after it.
+- `assets/bootstrap/css/bootstrap.min.css` and `assets/bootstrap/js/bootstrap.bundle.min.js`: **stock** Bootstrap 5, byte-for-byte from the npm package (the JS is the bundle build, which includes Popper). Don't hand-edit them. To upgrade, drop in the same two files from a newer `bootstrap` release.
+- `assets/css/styles.css`: the site theme (the "Freelancer" theme: masthead, portfolio captions, navbar shrink, fonts, and the teal/navy colors over Bootstrap's defaults). Linked right after Bootstrap. All style changes go here.
 - `assets/css/Lato.css`, `assets/css/Montserrat.css`: self-hosted font-face rules pointing at `assets/fonts/`.
 - `assets/fonts/font-awesome.min.css` and `fontawesome-webfont.*`: Font Awesome 4 icons (`fa fa-*` classes).
 - `assets/js/freelancer.js`: scroll-to-top button and navbar shrink/collapse behavior.
@@ -28,7 +29,7 @@ Personal portfolio site for Sam Myres, served at https://myres.dev.
 
 Put the screenshot in `assets/img/portfolio/<domain>.png`. Cards are in a 3-column grid on large screens, so keep the count a multiple of 3 where possible.
 
-**Change the theme color.** It's set inline on `<body>`: `--bs-primary` / `--bs-primary-rgb`.
+**Change the theme color.** It's set inline on `<body>` (`--bs-primary` / `--bs-primary-rgb`), and also in `assets/css/styles.css`, where `#18bc9c` (primary) and `#2c3e50` (secondary) and their shades are written out in full. Update both.
 
 ## Previewing and verifying
 
