@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Preview the site locally: serve the repo root and open it in the default browser.
+# Preview the site locally: serve site/ and open it in the default browser.
 # Usage: ./open.sh [port]   (default port 8000; Ctrl-C to stop)
 set -euo pipefail
 
@@ -22,8 +22,8 @@ if lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
   exit 1
 fi
 
-# Serve from the repo root, since the page uses root-relative paths (/assets/...).
-cd "$(dirname "$0")"
+# Serve from site/, since the page uses root-relative paths (/assets/...).
+cd "$(dirname "$0")/site"
 
 python3 -m http.server "$port" --bind 127.0.0.1 &
 server_pid=$!
